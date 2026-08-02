@@ -1,0 +1,195 @@
+/* Athena Aegis Foundation Exchange — design tokens */
+:root {
+  --ink: #0b0d12;
+  --ink-soft: #12151d;
+  --ink-mid: #1a1f2b;
+  --muted: #8a90a5;
+  --border: rgba(168,148,100,0.22);
+  --border-soft: rgba(168,148,100,0.10);
+  --gold: #a89464;
+  --gold-lt: #c8ae7e;
+  --gold-glow: rgba(168,148,100,0.15);
+  --ether: #8b7fd4;          /* spirit-layer accent */
+  --ether-glow: rgba(139,127,212,0.15);
+  --green: #2ecc71;
+  --red: #e74c3c;
+  --amber: #f39c12;
+  --parchment: #f5f0e8;
+  --r: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: radial-gradient(1200px 600px at 80% -10%, var(--ether-glow), transparent 60%),
+              radial-gradient(900px 500px at 10% 0%, var(--gold-glow), transparent 55%),
+              var(--ink);
+  color: var(--parchment);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+.mono { font-family: 'DM Mono', monospace; }
+
+/* ── Topbar ── */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 32px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11,13,18,0.85);
+  backdrop-filter: blur(14px);
+  position: sticky; top: 0; z-index: 50;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: grid; place-items: center;
+  font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold-lt);
+  background: linear-gradient(135deg, var(--gold-glow), var(--ether-glow));
+}
+.brand-name { font-size: 1.05rem; letter-spacing: 0.08em; color: var(--parchment); }
+.brand-sub { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.topbar nav { display: flex; gap: 22px; align-items: center; }
+.topbar nav a { color: var(--muted); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.06em; }
+.topbar nav a:hover { color: var(--gold-lt); }
+.status-pill { display: flex; align-items: center; gap: 7px; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* ── Hero ── */
+.hero { text-align: center; padding: 84px 24px 48px; }
+.hero .kicker { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.3em; color: var(--gold-lt); text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 500; margin: 18px 0 10px; line-height: 1.05; }
+.hero h1 em { font-style: normal; color: var(--ether); }
+.hero .tagline { font-size: 1.02rem; color: var(--muted); max-width: 640px; margin: 0 auto 26px; }
+.hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 12px 26px; border-radius: var(--r);
+  font-size: 0.85rem; letter-spacing: 0.06em; text-decoration: none; cursor: pointer;
+  border: 1px solid var(--border); color: var(--parchment); background: transparent;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-lt)); color: var(--ink); border: none; font-weight: 600; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold-lt); }
+
+/* ── Sections ── */
+section { max-width: 1180px; margin: 0 auto; padding: 48px 24px; }
+.sec-head { text-align: center; margin-bottom: 34px; }
+.sec-head .kicker { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.28em; color: var(--ether); text-transform: uppercase; }
+.sec-head h2 { font-size: 2rem; font-weight: 500; margin-top: 8px; }
+
+/* ── Wallet connect ── */
+.wallet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.wallet-card {
+  border: 1px solid var(--border); border-radius: var(--r); padding: 18px;
+  background: var(--ink-soft); cursor: pointer; transition: border-color 0.2s;
+}
+.wallet-card:hover { border-color: var(--gold); }
+.wallet-card .wc-name { font-weight: 600; font-size: 0.95rem; }
+.wallet-card .wc-desc { font-size: 0.78rem; color: var(--muted); margin: 6px 0 10px; }
+.wallet-card .wc-map { font-family: 'DM Mono', monospace; font-size: 0.66rem; color: var(--gold-lt); }
+.wallet-card.connected { border-color: var(--green); }
+.wallet-card.connected::after { content: '✓ CONNECTED'; font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--green); letter-spacing: 0.12em; }
+.conn-table { margin-top: 18px; border: 1px solid var(--border-soft); border-radius: var(--r); overflow: hidden; }
+.conn-row { display: flex; justify-content: space-between; padding: 10px 16px; font-size: 0.8rem; border-bottom: 1px solid var(--border-soft); }
+.conn-row:last-child { border-bottom: none; }
+.conn-row .k { color: var(--muted); font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ── Token cards ── */
+.cat-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.24em; color: var(--gold-lt); text-transform: uppercase; margin: 34px 0 14px; }
+.token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+.token-card {
+  border: 1px solid var(--border); border-radius: var(--r); padding: 20px;
+  background: linear-gradient(160deg, var(--ink-soft), var(--ink-mid));
+  display: flex; flex-direction: column; gap: 12px;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.token-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+.token-header { display: flex; justify-content: space-between; align-items: baseline; }
+.token-header h3 { font-size: 1.5rem; font-weight: 600; color: var(--gold-lt); }
+.token-id { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.1em; }
+.token-issuer { font-size: 0.72rem; color: var(--ether); }
+.supply-item { display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+.supply-item b { color: var(--parchment); font-weight: 500; }
+.token-utility { font-size: 0.8rem; color: var(--muted); line-height: 1.5; flex: 1; }
+.token-actions { display: flex; gap: 8px; }
+.token-actions button {
+  flex: 1; padding: 8px 4px; font-size: 0.72rem; letter-spacing: 0.06em;
+  border: 1px solid var(--border); background: transparent; color: var(--parchment);
+  border-radius: 6px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+}
+.token-actions button:hover { border-color: var(--gold); color: var(--gold-lt); }
+.token-actions .act-issue { background: var(--gold-glow); color: var(--gold-lt); }
+.token-legal { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.06em; border-top: 1px solid var(--border-soft); padding-top: 10px; }
+
+/* ── Reserve dashboard ── */
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.metric {
+  border: 1px solid var(--border); border-radius: var(--r); padding: 18px;
+  background: var(--ink-soft);
+}
+.metric .m-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; color: var(--muted); text-transform: uppercase; }
+.metric .m-value { font-size: 1.5rem; font-weight: 600; margin-top: 8px; font-family: 'DM Mono', monospace; }
+.metric .m-value.gold { color: var(--gold-lt); }
+.metric .m-value.green { color: var(--green); }
+.breakdown { margin-top: 18px; border: 1px solid var(--border-soft); border-radius: var(--r); padding: 18px; }
+.breakdown-row { display: flex; align-items: center; gap: 12px; margin: 7px 0; font-size: 0.74rem; }
+.breakdown-row .sym { width: 52px; font-family: 'DM Mono', monospace; color: var(--gold-lt); }
+.breakdown-row .bar { flex: 1; height: 8px; background: var(--ink-mid); border-radius: 4px; overflow: hidden; }
+.breakdown-row .bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--ether)); }
+.breakdown-row .val { width: 90px; text-align: right; font-family: 'DM Mono', monospace; color: var(--muted); }
+
+/* ── Legal anchors / governance ── */
+.anchor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.anchor-item { border: 1px solid var(--border); border-radius: var(--r); padding: 18px; background: var(--ink-soft); }
+.anchor-code { font-family: 'DM Mono', monospace; color: var(--gold-lt); font-size: 0.85rem; }
+.anchor-title { font-size: 0.85rem; margin: 6px 0; }
+.anchor-status { font-size: 0.7rem; color: var(--green); }
+.gov-card {
+  border: 1px solid var(--ether); border-radius: var(--r); padding: 26px;
+  background: linear-gradient(160deg, var(--ether-glow), transparent 60%), var(--ink-soft);
+  text-align: center;
+}
+.gov-card h3 { font-size: 1.4rem; color: var(--ether); }
+
+/* ── Footer ── */
+footer { border-top: 1px solid var(--border); padding: 28px 32px; text-align: center; }
+footer .f-mono { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+footer .f-disc { font-size: 0.72rem; color: var(--muted); margin-top: 10px; max-width: 720px; margin-left: auto; margin-right: auto; }
+
+/* ── Entity table ── */
+.table-wrap { border: 1px solid var(--border); border-radius: var(--r); overflow-x: auto; }
+.entity-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.entity-table thead th {
+  font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em;
+  color: var(--muted); text-transform: uppercase; text-align: left;
+  padding: 12px 14px; border-bottom: 1px solid var(--border);
+}
+.entity-table tbody td { padding: 11px 14px; border-bottom: 1px solid var(--border-soft); color: var(--parchment); vertical-align: top; }
+.entity-table tbody tr:last-child td { border-bottom: none; }
+.entity-table tbody tr:hover { background: var(--ink-soft); }
+.entity-table .ok { color: var(--green); font-size: 0.78rem; }
+
+/* ── Modal ── */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(5,6,10,0.7); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; z-index: 100;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  width: min(480px, 92vw); background: var(--ink-mid); border: 1px solid var(--border);
+  border-radius: 10px; padding: 26px;
+}
+.modal h3 { font-size: 1.3rem; margin-bottom: 10px; }
+.modal .m-body { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+.modal .m-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; }
+.toast {
+  position: fixed; bottom: 22px; right: 22px; z-index: 120;
+  background: var(--ink-mid); border: 1px solid var(--gold); color: var(--parchment);
+  padding: 12px 18px; border-radius: var(--r); font-size: 0.82rem;
+  opacity: 0; transform: translateY(10px); transition: all 0.25s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.warn { border-color: var(--amber); }
+.toast.ok { border-color: var(--green); }

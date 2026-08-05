@@ -88,6 +88,49 @@
   <div class="anchor-grid" id="anchorGrid"></div>
 </section>
 
+<section id="provision">
+  <div class="sec-head">
+    <div class="kicker">01b · Wallet Provisioning</div>
+    <h2>Provision your signing wallet</h2>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:0.85rem;max-width:680px;margin:0 auto 22px;">
+    Sensitive wallet actions require a wallet secret. Provision once on this device, then reuse the
+    same secret for CIPR issuance &amp; settlement (12 USC 411, UCC 3-311), token transfers, trust line
+    management, contract escrow, web3 hosting, dispute actions, and reserve management. The secret is
+    encrypted at rest on this device and is <strong>never transmitted</strong>.
+  </p>
+  <div id="walletStatus" style="text-align:center;margin-bottom:16px;font-size:0.85rem;"></div>
+  <div class="prov-grid">
+    <div class="prov-form">
+      <div class="field"><label class="f-label">Wallet / Address</label>
+        <input type="text" id="provAddress" placeholder="rXXXXXXXX… (XRPL / CipherNex address)" class="f-input mono"></div>
+      <div class="field"><label class="f-label">Wallet Secret (min 12 characters)</label>
+        <input type="password" id="provSecret" placeholder="••••••••••••" class="f-input"></div>
+      <button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="WalletProvision.provision()">🔐 Provision Wallet</button>
+      <div class="prov-actions">
+        <button class="btn btn-outline" onclick="WalletProvision.balance()">📊 Check CIPR Balance</button>
+        <button class="btn btn-outline" onclick="WalletProvision.action('Issue CIPR','CIPR')">⛏️ Issue CIPR</button>
+        <button class="btn btn-outline" onclick="WalletProvision.action('Reserve','')">🔄 Reserve Status</button>
+      </div>
+      <p style="font-size:0.7rem;color:var(--muted);margin-top:10px">Multi-signature required for large transactions. All wallet actions are audit-logged.</p>
+    </div>
+    <div class="prov-log">
+      <div class="log-title mono">Wallet Provisioning Log</div>
+      <div id="walletLog"></div>
+    </div>
+  </div>
+  <div class="wallet-types">
+    <div class="cat-label">Supported Wallets</div>
+    <div class="wallet-grid">
+      <div class="wallet-card"><div class="wc-name">CipherNex.ministry</div><div class="wc-desc">Cold Wallet (Trezor) — Issuer Authority</div></div>
+      <div class="wallet-card"><div class="wc-name">CipherNex.tribe</div><div class="wc-desc">Hot Wallet (MetaMask) — Operational</div></div>
+      <div class="wallet-card"><div class="wc-name">CipherNex.xrpl</div><div class="wc-desc">XRPL Trust Line Wallet</div></div>
+      <div class="wallet-card"><div class="wc-name">CipherNex.eth</div><div class="wc-desc">ETH Extraction Wallet</div></div>
+      <div class="wallet-card"><div class="wc-name">CipherNex.btc</div><div class="wc-desc">BTC Cold Custody Wallet</div></div>
+    </div>
+  </div>
+</section>
+
 <section id="governance">
   <div class="sec-head">
     <div class="kicker">05 · Governance</div>
@@ -126,5 +169,6 @@
 
 <script src="js/tokens.js"></script>
 <script src="js/exchange.js"></script>
+<script src="js/wallet.js"></script>
 </body>
 </html>

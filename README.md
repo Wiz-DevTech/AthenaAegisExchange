@@ -1,7 +1,7 @@
 # Athena Aegis Foundation Exchange
 
 Static, zero-dependency token exchange interface for the Athena Aegis Foundation
-(Wyoming Non-Profit). Live at **exchange.athenaaegis.org** via GitHub Pages.
+(Wyoming Non-Profit). Live at **exchange.wisdomignited.com** via GitHub Pages.
 
 ## Contents
 
@@ -11,7 +11,7 @@ Static, zero-dependency token exchange interface for the Athena Aegis Foundation
 | `css/exchange.css` | Design system (ink/gold/ether spirit-layer theme) |
 | `js/tokens.js` | The CipherNex token system dataset (18 tokens, exact supplies) |
 | `js/exchange.js` | Rendering, dashboard math, wallet connect, honest action handling |
-| `CNAME` | exchange.athenaaegis.org |
+| `CNAME` | exchange.wisdomignited.com |
 
 ## Token system (per spec, 2026-08-02)
 
@@ -38,9 +38,9 @@ its row and it will render automatically.
 ## Deploy
 
 ```bash
-# push to GitHub; Pages enabled on main; CNAME serves exchange.athenaaegis.org
+# push to GitHub; Pages enabled on main; CNAME serves exchange.wisdomignited.com
 git push origin main
 ```
 
-DNS: point `exchange.athenaaegis.org` at the GitHub Pages IPs (185.199.108.153,
+DNS: point `exchange.wisdomignited.com` at the GitHub Pages IPs (185.199.108.153,
 185.199.109.153, 185.199.110.153, 185.199.111.153) in the athenaaegis.org zone.
